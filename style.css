@@ -1,0 +1,129 @@
+body {
+  font-family: 'Poppins', sans-serif, cursive;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #abd2f5, #71b7e6 80%);
+  min-height: 100vh;
+}
+
+.main-heading {
+  text-align: center;
+  margin-top: 30px;
+  color: #0f4628;
+  font-size: 48px;
+  font-weight: bold;
+  text-shadow: #71b7e6 2px 2px 8px, #9b59b6 2px 2px 4px;
+  opacity: 0;
+  animation: fadeSlideDown 1.2s forwards;
+}
+
+@keyframes fadeSlideDown {
+  from { opacity: 0; transform: translateY(-40px);}
+  to   { opacity: 1; transform: translateY(0);}
+}
+
+.input-section {
+  display: grid;
+  grid-template-columns: 220px 160px 120px;
+  justify-content: center;
+  column-gap: 100px;
+  margin-top: 15px;
+  row-gap: 14px;
+  background: rgba(255,255,255,0.5);
+  border-radius: 24px;
+  box-shadow: 0 6px 24px rgba(113,183,230,0.12);
+  padding: 16px;
+  animation: fadeIn 1s 0.5s backwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.input-box, #todo-input, #todo-date {
+  padding: 13px;
+  width: 100%;
+  border-radius: 16px;
+  font-size: 18px;
+  border: 2px solid #71b7e6;
+  box-shadow: 0 2px 8px rgba(113,183,230,0.12);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.input-box:focus, #todo-input:focus, #todo-date:focus {
+  border-color: #2024ff;
+  box-shadow: 0 2px 14px rgba(32,36,255,0.18);
+}
+
+.btn-todo {
+  padding: 13px 24px;
+  border-radius: 16px;
+  border: none;
+  font-size: 18px;
+  font-weight: bold;
+  background: linear-gradient(90deg,#2024ff,#347edf);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(32,36,255,0.12);
+  transition: background 0.4s, transform 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-todo:hover {
+  background: linear-gradient(90deg,#347edf,#2024ff);
+  transform: scale(1.07);
+}
+
+.btn-todo:active {
+  animation: btnBounce 0.3s;
+}
+
+@keyframes btnBounce {
+  0%   { transform: scale(1);}
+  30%  { transform: scale(1.18);}
+  50%  { transform: scale(0.93);}
+  100% { transform: scale(1);}
+}
+
+.btn-delete {
+  padding: 13px 24px;
+  border-radius: 16px;
+  border: none;
+  font-size: 18px;
+  background: linear-gradient(90deg,#ef2a14,#9b59b6);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.btn-delete:hover {
+  background: linear-gradient(90deg,#9b59b6,#ef2a14);
+  transform: scale(1.07) rotate(-3deg) ;
+  animation: pulseDelete 0.4s;
+}
+
+@keyframes pulseDelete {
+  0% { box-shadow: 0 0 0 0 #fff;}
+  70% { box-shadow: 0 0 24px 8px rgba(239,42,20,0.18);}
+  100% { box-shadow: 0 0 0 0 #fff;}
+}
+
+.todo-container {
+  display: grid;
+  grid-template-columns: 220px 160px 120px;
+  justify-content: center;
+  column-gap: 100px;
+  margin-top: 15px;
+  row-gap: 14px;
+  background: rgba(255,255,255,0.7);
+  border-radius: 20px;
+  box-shadow: 0 4px 16px rgba(113,183,230,0.13);
+  animation: fade 1.3s 1.2s backwards;
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
